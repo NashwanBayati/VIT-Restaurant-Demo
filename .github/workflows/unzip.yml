@@ -1,0 +1,24 @@
+name: unzip
+on:
+  push:
+    paths:
+      - '.github/workflows/unzip.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site
+        run: |
+          unzip -o restaurant-demo.zip
+          rm -f restaurant-demo.zip
+          touch .nojekyll
+          rm -f .github/workflows/unzip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract restaurant demo site"
+          git push
